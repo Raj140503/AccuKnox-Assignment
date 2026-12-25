@@ -105,7 +105,7 @@ BookVault/
 ### Step 1: Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Raj140503/AccuKnox-Assignment/tree/main/BookVault
 cd BookVault
 ```
 
