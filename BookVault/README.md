@@ -105,8 +105,8 @@ BookVault/
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/Raj140503/AccuKnox-Assignment/tree/main/BookVault
-cd BookVault
+git clone https://github.com/Raj140503/AccuKnox-Assignment
+cd AccuKnox-Assignment/BookVault
 ```
 
 ### Step 2: Create a virtual environment
