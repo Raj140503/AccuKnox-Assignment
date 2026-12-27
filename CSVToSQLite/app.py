@@ -18,9 +18,6 @@ logger = logging.getLogger(__name__)
 
 
 def validate_user(name: str, email: str) -> bool:
-    """
-    Validate user name and email address.
-    """
     if not name or not email:
         return False
 
@@ -35,9 +32,6 @@ def validate_user(name: str, email: str) -> bool:
 def read_users_from_csv(
     file_path: Path
 ) -> list[dict[str, str]]:
-    """
-    Read and validate user records from a CSV file.
-    """
     if not file_path.exists():
         raise FileNotFoundError(
             f"CSV file not found: {file_path}"
@@ -95,18 +89,12 @@ def read_users_from_csv(
     return valid_users
 
 def get_database_connection():
-    """
-    Establish a connection to the SQLite database.
-    """
     connection = sqlite3.connect(DATABASE_FILE)
     connection.row_factory = sqlite3.Row
 
     return connection
 
 def initialize_database() -> None:
-    """
-    Create the users table if it does not already exist.
-    """
     create_table_query = """
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -124,10 +112,6 @@ def initialize_database() -> None:
 def insert_users(
     users: list[dict[str, str]]
 ) -> int:
-    """
-    Insert validated user records into SQLite.
-    Existing email addresses are skipped.
-    """
     if not users:
         logger.warning("No valid users available for insertion.")
         return 0
@@ -159,9 +143,6 @@ def insert_users(
     return inserted_count
 
 def fetch_all_users() -> list[dict]:
-    """
-    Retrieve all users stored in the SQLite database.
-    """
     select_query = """
         SELECT id, name, email, created_at
         FROM users
@@ -175,9 +156,6 @@ def fetch_all_users() -> list[dict]:
     return [dict(record) for record in records]
 
 def display_users(users: list[dict]) -> None:
-    """
-    Display stored user records in a readable format.
-    """
     print("\n========== STORED USER RECORDS ==========")
 
     if not users:
@@ -196,25 +174,17 @@ def display_users(users: list[dict]) -> None:
     print(f"Total users in database: {len(users)}")
 
 def main() -> None:
-    """
-    Execute the CSV-to-SQLite data ingestion workflow.
-    """
     try:
         logger.info("Starting CSV-to-SQLite ingestion...")
 
-        # Step 1: Read and validate CSV records
         users = read_users_from_csv(CSV_FILE)
 
-        # Step 2: Initialize the SQLite database
         initialize_database()
 
-        # Step 3: Insert validated records
         inserted_count = insert_users(users)
 
-        # Step 4: Retrieve stored records
         stored_users = fetch_all_users()
 
-        # Step 5: Display database contents
         display_users(stored_users)
 
         print(f"\nNew records inserted: {inserted_count}")
