@@ -37,7 +37,8 @@ AccuKnox-Assignment/
 │   ├── README.md
 │   └── .gitignore
 │
-└── README.md
+├── README.md
+└── Assignment 1.pdf
 ```
 
 ## Task 1 – REST API Integration and SQLite
