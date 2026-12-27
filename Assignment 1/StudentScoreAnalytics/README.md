@@ -1,22 +1,23 @@
-# BookVault – REST API to SQLite Data Pipeline
+# StudentScoreAnalytics – Student Performance Analysis
 
-A Python-based application that retrieves book information from the Open Library REST API, stores structured records in an SQLite database, and displays the stored data.
+A Python-based data analytics application that retrieves student examination records from a REST API, validates and processes academic scores, calculates performance averages, and generates visual insights using Matplotlib.
 
 ## Project Overview
 
-BookVault demonstrates a simple and reliable data ingestion pipeline using Python, REST APIs, and SQLite.
+StudentScoreAnalytics demonstrates an end-to-end data analytics workflow using Python, REST API integration, Pandas, and data visualization.
 
-The application fetches book records from Open Library, processes the API response, stores the relevant information in a local relational database, and retrieves records for display.
+The application retrieves student records from a public API, cleans and validates subject scores, calculates individual student averages and the overall class average, and generates a bar chart highlighting the top-performing students.
 
 ## Features
 
-- **REST API Integration:** Fetches book information using the Open Library Search API.
-- **Data Processing:** Extracts and normalizes relevant book attributes.
-- **SQLite Database:** Stores book records in a structured relational table.
-- **Duplicate Prevention:** Uses unique constraints to prevent duplicate book records.
-- **Data Retrieval:** Reads stored records from SQLite and displays them.
-- **Logging:** Tracks application execution and database operations.
-- **Database Verification:** Checks the database contents after ingestion.
+- **REST API Integration:** Retrieves student examination records from an external API.
+- **Data Cleaning:** Handles missing, invalid, and inconsistent score values.
+- **Data Validation:** Validates required columns and ensures scores fall within the expected range of 0–100.
+- **Data Processing:** Calculates individual student averages across available subjects.
+- **Class Performance Analysis:** Computes the overall class average.
+- **Data Visualization:** Generates a bar chart showing the top 20 students.
+- **Performance Benchmarking:** Displays the class average as a reference line.
+- **Logging and Error Handling:** Tracks API requests and application execution.
 
 ## Technology Stack
 
@@ -24,55 +25,42 @@ The application fetches book records from Open Library, processes the API respon
 |---|---|
 | Python 3 | Application development |
 | Requests | REST API communication |
-| SQLite | Relational database storage |
-| SQL | Database operations |
-| Logging | Execution tracking |
+| Pandas | Data cleaning and analysis |
+| Matplotlib | Data visualization |
+| Logging | Execution monitoring |
 
 ## Project Structure
 
 ```text
-BookVault/
+StudentScoreAnalytics/
 │
-├── app.py              # Main application
-├── requirements.txt    # Python dependencies
-├── README.md           # Project documentation
-├── .gitignore          # Git ignored files
-└── books.db            # SQLite database (generated locally)
+├── app.py                      # Main application
+├── requirements.txt            # Python dependencies
+├── student_score_analysis.png  # Generated performance chart
+├── README.md                   # Project documentation
+└── .gitignore                  # Git ignored files
 ```
 
 ## API Information
 
-**API Provider:** Open Library
+**API Provider:** Sling Academy
 
 **Endpoint:**
+
 ```text
-https://openlibrary.org/search.json?q=python
+https://api.slingacademy.com/v1/sample-data/files/student-scores.json
 ```
 
-The application retrieves book information from the API and processes fields such as:
+The API provides student examination records containing:
 
-- Book title
-- Author name
-- First publication year
-- Open Library work identifier
-
-API Documentation: https://openlibrary.org/dev/docs/api/search
-
-## Database Design
-
-**Database:** `books.db`
-
-**Table:** `books`
-
-| Column | Data Type | Description |
-|---|---|---|
-| id | INTEGER | Primary key |
-| work_key | TEXT | Unique Open Library identifier |
-| title | TEXT | Book title |
-| author | TEXT | Author name |
-| publication_year | INTEGER | First publication year |
-
-The `work_key` column has a UNIQUE constraint to prevent duplicate book entries.
+- Student first name and last name
+- Mathematics score
+- History score
+- Physics score
+- Chemistry score
+- Biology score
+- English score
+- Geography score
 
 ## Installation and Setup
 
@@ -85,7 +73,7 @@ git clone https://github.com/Raj140503/AccuKnox-Assignment.git
 ### 2. Navigate to the project directory
 
 ```bash
-cd AccuKnox-Assignment/BookVault
+cd AccuKnox-Assignment/StudentScoreAnalytics
 ```
 
 ### 3. Create a virtual environment
@@ -114,52 +102,51 @@ pip install -r requirements.txt
 python app.py
 ```
 
-## Expected Execution
+## Data Analysis Workflow
 
-On the first successful execution:
+The application follows these steps:
 
-- Retrieves book records from the Open Library API.
-- Initializes the SQLite database.
-- Inserts new book records.
-- Displays the stored records.
+1. **Data Retrieval:** Connects to the student scores API and retrieves student records.
+2. **Data Validation:** Checks the response structure and required subject columns.
+3. **Data Cleaning:** Converts score fields into numeric values and handles invalid or missing records.
+4. **Performance Calculation:** Calculates individual student averages across subjects.
+5. **Class-Level Analysis:** Computes the overall average score across valid student records.
+6. **Visualization:** Displays the top 20 students using a bar chart and compares their performance against the class average.
 
-On subsequent executions:
+## Visualization
 
-- Fetches the API data again.
-- Prevents duplicate records through the unique constraint.
-- Retrieves and displays the existing records.
+The application generates a chart named `student_score_analysis.png`.
 
-**Example execution summary:**
+The visualization includes:
+- Top 20 students ranked by average examination scores.
+- Individual average scores.
+- A dashed reference line representing the overall class average.
+- Student names and performance comparisons.
 
-```text
-Retrieved books: 20
-New records inserted: 20
+![Student Score Analysis](student_score_analysis.png)
 
-Database initialized successfully.
-Book records retrieved successfully.
-```
-
-On a subsequent run:
+## Example Execution
 
 ```text
-Retrieved books: 20
-New records inserted: 0
+Connecting to student scores API...
+Successfully retrieved 2000 student records.
 
-Existing records retrieved from SQLite.
+========== STUDENT DATASET ==========
+Total students retrieved: 2000
 ```
 
-*The exact output may vary depending on API results and the existing database contents.*
+The application subsequently processes the records, calculates averages, and generates the performance chart.
 
 ## Key Concepts Demonstrated
 
 - REST API integration
-- Python data processing
-- SQLite database management
-- SQL constraints and data integrity
-- Duplicate handling
-- Exception handling
-- Logging and application debugging
-- Database verification
+- Data ingestion and processing
+- Data cleaning and validation
+- Exploratory data analysis
+- Pandas DataFrame operations
+- Statistical average calculations
+- Data visualization
+- Error handling and logging
 
 ## Author
 
@@ -169,5 +156,5 @@ GitHub: https://github.com/Raj140503
 
 ---
 
-**Project:** BookVault  
-**Purpose:** Python REST API integration and SQLite database management.
+**Project:** StudentScoreAnalytics  
+**Purpose:** Student performance analysis and data visualization using Python.
