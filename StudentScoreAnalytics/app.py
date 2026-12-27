@@ -4,8 +4,6 @@ from typing import Any
 import matplotlib.pyplot as plt
 import requests
 
-
-# Application configuration
 API_URL = (
     "https://api.slingacademy.com/v1/"
     "sample-data/files/student-scores.json"
@@ -36,9 +34,6 @@ logger = logging.getLogger(__name__)
 
 
 def fetch_student_data() -> list[dict[str, Any]]:
-    """
-    Retrieve student score records from the external dataset.
-    """
     logger.info("Connecting to student scores API...")
 
     try:
@@ -94,12 +89,6 @@ def fetch_student_data() -> list[dict[str, Any]]:
 def process_student_data(
     students: list[dict[str, Any]]
 ) -> pd.DataFrame:
-    """
-    Validate student records and calculate individual average scores.
-
-    Returns:
-        DataFrame containing student names and average scores.
-    """
 
     if not students:
         raise ValueError("No student records available for processing.")
@@ -118,7 +107,6 @@ def process_student_data(
             f"Dataset is missing required columns: {missing_columns}"
         )
 
-    # Create full student names
     dataframe["student_name"] = (
         dataframe["first_name"].fillna("").astype(str).str.strip()
         + " "
@@ -129,31 +117,26 @@ def process_student_data(
         "", "Unknown"
     )
 
-    # Convert subject scores to numeric values
     for column in SUBJECT_COLUMNS:
         dataframe[column] = pd.to_numeric(
             dataframe[column],
             errors="coerce"
         )
 
-        # Scores outside the valid 0–100 range are treated as missing
         dataframe.loc[
             ~dataframe[column].between(0, 100),
             column
         ] = float("nan")
 
-    # Calculate average using available valid subject scores
     dataframe["average_score"] = dataframe[
         SUBJECT_COLUMNS
     ].mean(axis=1)
 
-    # Exclude students without any valid subject scores
     dataframe = dataframe.dropna(subset=["average_score"]).copy()
 
     if dataframe.empty:
         raise ValueError("No valid student scores available.")
 
-    # Round averages to two decimal places
     dataframe["average_score"] = dataframe[
         "average_score"
     ].round(2)
@@ -171,9 +154,6 @@ def process_student_data(
 def calculate_class_average(
     dataframe: pd.DataFrame
 ) -> float:
-    """
-    Calculate the average of individual student averages.
-    """
 
     if dataframe.empty:
         raise ValueError("Cannot calculate average from empty data.")
@@ -191,9 +171,6 @@ def create_score_chart(
     dataframe: pd.DataFrame,
     class_average: float
 ) -> None:
-    """
-    Generate a horizontal bar chart of the top-performing students.
-    """
     if dataframe.empty:
         raise ValueError("Cannot generate chart from empty data.")
 
