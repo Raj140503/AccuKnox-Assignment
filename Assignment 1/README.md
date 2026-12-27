@@ -172,4 +172,3 @@ Each application focuses on a different aspect of software and data engineering 
 ---
 
 **Submitted by:** Raj Patil  
-**Assignment:**
