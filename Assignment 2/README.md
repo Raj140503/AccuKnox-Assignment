@@ -36,8 +36,9 @@ An explanation of vector databases, a hypothetical internal company knowledge-ba
 
 | File | Description |
 |---|---|
-| `Assignment-2.docx` | Complete assignment answers |
+| `Assignment-2.pdf` | Complete assignment answers |
 | `LLM_Chatbot_Architecture.png` | LLM chatbot architecture diagram |
+| `README.md` | README file |
 
 ## Technologies and Concepts
 
